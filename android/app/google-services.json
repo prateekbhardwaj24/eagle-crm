@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "446385781567",
+    "project_id": "eagle-crm-37966",
+    "storage_bucket": "eagle-crm-37966.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:446385781567:android:9c0a2a4eeec9829728718a",
+        "android_client_info": {
+          "package_name": "com.example.eagle_crm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMWCGvMJxjUt8TL7nYYdCYtwvRau_vUJY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
