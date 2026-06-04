@@ -1,6 +1,7 @@
 import 'package:isar/isar.dart';
 import 'package:eagle_crm/features/staff/data/models/staff_model.dart';
 import 'package:eagle_crm/features/staff/domain/entities/staff_member.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class StaffLocalDataSource {
   Future<void> cacheStaff(String tenantId, List<StaffMember> staff);
@@ -9,6 +10,7 @@ abstract class StaffLocalDataSource {
   Future<void> deleteStaffMember(String staffId);
 }
 
+@LazySingleton(as: StaffLocalDataSource)
 class StaffLocalDataSourceImpl implements StaffLocalDataSource {
   final Isar isar;
 

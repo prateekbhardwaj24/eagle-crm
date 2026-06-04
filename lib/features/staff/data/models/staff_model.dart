@@ -1,5 +1,5 @@
 import 'package:isar/isar.dart';
-import '../../domain/entities/staff_member.dart';
+import 'package:eagle_crm/features/staff/domain/entities/staff_member.dart';
 
 part 'staff_model.g.dart';
 

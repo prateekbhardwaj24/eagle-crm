@@ -1,15 +1,17 @@
 import 'package:dartz/dartz.dart';
 import 'package:eagle_crm/core/error/failures.dart';
-import 'package:eagle_crm/core/platform/network_info.dart';
+import 'package:eagle_crm/core/network/network_info.dart';
 import 'package:eagle_crm/features/staff/domain/entities/staff_member.dart';
-import 'package:eagle_crm/features/staff/domain/entities/staff_attendance.dart';
-import 'package:eagle_crm/features/staff/domain/entities/staff_availability.dart';
-import 'package:eagle_crm/features/staff/domain/entities/staff_review.dart';
+import 'package:eagle_crm/features/staff/domain/entities/attendance_entry.dart';
+import 'package:eagle_crm/features/staff/domain/entities/leave_request.dart';
 import 'package:eagle_crm/features/staff/domain/entities/staff_performance.dart';
+import 'package:eagle_crm/features/staff/domain/entities/staff_review.dart';
 import 'package:eagle_crm/features/staff/domain/repositories/staff_repository.dart';
 import 'package:eagle_crm/features/staff/data/datasources/staff_remote_data_source.dart';
 import 'package:eagle_crm/features/staff/data/datasources/staff_local_data_source.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: StaffRepository)
 class StaffRepositoryImpl implements StaffRepository {
   final StaffRemoteDataSource remoteDataSource;
   final StaffLocalDataSource localDataSource;
@@ -29,7 +31,7 @@ class StaffRepositoryImpl implements StaffRepository {
         await localDataSource.cacheStaff(tenantId, staff);
         return Right(staff);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       final localStaff = await localDataSource.getStaff(tenantId);
@@ -45,10 +47,9 @@ class StaffRepositoryImpl implements StaffRepository {
         await localDataSource.saveStaffMember(tenantId, newStaff);
         return Right(newStaff);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
-      // For V1 simpler, offline write support can be added like Customer
       return const Left(NetworkFailure());
     }
   }
@@ -61,7 +62,7 @@ class StaffRepositoryImpl implements StaffRepository {
         await localDataSource.saveStaffMember(tenantId, updatedStaff);
         return Right(updatedStaff);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -76,7 +77,7 @@ class StaffRepositoryImpl implements StaffRepository {
         await localDataSource.deleteStaffMember(staffId);
         return const Right(null);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -84,13 +85,13 @@ class StaffRepositoryImpl implements StaffRepository {
   }
 
   @override
-  Future<Either<Failure, void>> markAttendance(String tenantId, StaffAttendance attendance) async {
+  Future<Either<Failure, void>> markAttendance(String tenantId, AttendanceEntry attendance) async {
     if (await networkInfo.isConnected) {
       try {
         await remoteDataSource.markAttendance(tenantId, attendance);
         return const Right(null);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -98,13 +99,13 @@ class StaffRepositoryImpl implements StaffRepository {
   }
 
   @override
-  Future<Either<Failure, List<StaffAttendance>>> getAttendance(String tenantId, String staffId) async {
+  Future<Either<Failure, List<AttendanceEntry>>> getAttendanceHistory(String tenantId, String staffId) async {
     if (await networkInfo.isConnected) {
       try {
-        final attendance = await remoteDataSource.getAttendance(tenantId, staffId);
-        return Right(attendance);
+        final history = await remoteDataSource.getAttendanceHistory(tenantId, staffId);
+        return Right(history);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -112,13 +113,13 @@ class StaffRepositoryImpl implements StaffRepository {
   }
 
   @override
-  Future<Either<Failure, void>> updateAvailability(String tenantId, StaffAvailability availability) async {
+  Future<Either<Failure, void>> submitLeaveRequest(String tenantId, LeaveRequest leave) async {
     if (await networkInfo.isConnected) {
       try {
-        await remoteDataSource.updateAvailability(tenantId, availability);
+        await remoteDataSource.submitLeaveRequest(tenantId, leave);
         return const Right(null);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -126,13 +127,13 @@ class StaffRepositoryImpl implements StaffRepository {
   }
 
   @override
-  Future<Either<Failure, List<StaffAvailability>>> getAvailability(String tenantId, String staffId) async {
+  Future<Either<Failure, List<LeaveRequest>>> getLeaveRequests(String tenantId, String staffId) async {
     if (await networkInfo.isConnected) {
       try {
-        final availability = await remoteDataSource.getAvailability(tenantId, staffId);
-        return Right(availability);
+        final leaves = await remoteDataSource.getLeaveRequests(tenantId, staffId);
+        return Right(leaves);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -146,7 +147,7 @@ class StaffRepositoryImpl implements StaffRepository {
         final reviews = await remoteDataSource.getStaffReviews(tenantId, staffId);
         return Right(reviews);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -160,7 +161,7 @@ class StaffRepositoryImpl implements StaffRepository {
         final performance = await remoteDataSource.getStaffPerformance(tenantId, staffId);
         return Right(performance);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());

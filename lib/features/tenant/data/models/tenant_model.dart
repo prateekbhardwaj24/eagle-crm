@@ -39,6 +39,9 @@ class TenantModel {
 @embedded
 class TenantSettingsModel {
   late String primaryColor;
+  late String secondaryColor;
+  late String currency;
+  late String timezone;
   late bool enableProductRecommendations;
   late bool enableAttendance;
 
@@ -47,6 +50,9 @@ class TenantSettingsModel {
   factory TenantSettingsModel.fromEntity(TenantSettings entity) {
     return TenantSettingsModel()
       ..primaryColor = entity.primaryColor
+      ..secondaryColor = entity.secondaryColor
+      ..currency = entity.currency
+      ..timezone = entity.timezone
       ..enableProductRecommendations = entity.enableProductRecommendations
       ..enableAttendance = entity.enableAttendance;
   }
@@ -54,6 +60,9 @@ class TenantSettingsModel {
   TenantSettings toEntity() {
     return TenantSettings(
       primaryColor: primaryColor,
+      secondaryColor: secondaryColor,
+      currency: currency,
+      timezone: timezone,
       enableProductRecommendations: enableProductRecommendations,
       enableAttendance: enableAttendance,
     );

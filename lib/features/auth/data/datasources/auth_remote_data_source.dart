@@ -1,34 +1,39 @@
 import 'package:dio/dio.dart';
-import 'package:eagle_crm/features/auth/domain/entities/user.dart';
+import 'package:eagle_crm/features/auth/data/models/auth_response_model.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<User> login(String email, String password);
+  Future<AuthResponseModel> login(String email, String password);
   Future<void> logout();
+  Future<AuthResponseModel> refreshToken(String refreshToken);
 }
 
+@LazySingleton(as: AuthRemoteDataSource)
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio dio;
 
-  AuthRemoteDataSourceImpl(this.dio);
+  AuthRemoteDataSourceImpl(@Named('authDio') this.dio);
 
   @override
-  Future<User> login(String email, String password) async {
+  Future<AuthResponseModel> login(String email, String password) async {
     final response = await dio.post('/auth/login', data: {
       'email': email,
       'password': password,
     });
     
-    final data = response.data;
-    return User(
-      id: data['id'],
-      email: data['email'],
-      name: data['name'],
-      tenantIds: List<String>.from(data['tenant_ids'] ?? []),
-    );
+    return AuthResponseModel.fromJson(response.data);
   }
 
   @override
   Future<void> logout() async {
     await dio.post('/auth/logout');
+  }
+
+  @override
+  Future<AuthResponseModel> refreshToken(String refreshToken) async {
+    final response = await dio.post('/auth/refresh', data: {
+      'refresh_token': refreshToken,
+    });
+    return AuthResponseModel.fromJson(response.data);
   }
 }

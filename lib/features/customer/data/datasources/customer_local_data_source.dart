@@ -1,6 +1,7 @@
 import 'package:isar/isar.dart';
 import 'package:eagle_crm/features/customer/data/models/customer_model.dart';
 import 'package:eagle_crm/features/customer/domain/entities/customer.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class CustomerLocalDataSource {
   Future<List<Customer>> getCustomers(String tenantId);
@@ -9,6 +10,7 @@ abstract class CustomerLocalDataSource {
   Future<void> deleteCustomer(String customerId);
 }
 
+@LazySingleton(as: CustomerLocalDataSource)
 class CustomerLocalDataSourceImpl implements CustomerLocalDataSource {
   final Isar isar;
 

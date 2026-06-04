@@ -2,8 +2,9 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:logger/logger.dart';
 import 'package:eagle_crm/features/sync/domain/repositories/sync_repository.dart';
-import 'package:eagle_crm/features/sync/data/models/pending_operation_model.dart';
+import 'package:injectable/injectable.dart';
 
+@lazySingleton
 class SyncManager {
   final SyncRepository syncRepository;
   final Connectivity connectivity;

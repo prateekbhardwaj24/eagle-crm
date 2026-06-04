@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eagle_crm/core/error/failures.dart';
-import 'package:eagle_crm/core/platform/network_info.dart';
+import 'package:eagle_crm/core/network/network_info.dart';
 import 'package:eagle_crm/features/inventory/domain/entities/product.dart';
 import 'package:eagle_crm/features/inventory/domain/repositories/product_repository.dart';
 import 'package:eagle_crm/features/inventory/data/datasources/product_remote_data_source.dart';
@@ -21,7 +21,7 @@ class ProductRepositoryImpl implements ProductRepository {
         final products = await remoteDataSource.getProducts(tenantId);
         return Right(products);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -35,10 +35,12 @@ class ProductRepositoryImpl implements ProductRepository {
         await remoteDataSource.sendProductRecommendation(tenantId, customerId, productIds);
         return const Right(null);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
     }
   }
 }
+
+

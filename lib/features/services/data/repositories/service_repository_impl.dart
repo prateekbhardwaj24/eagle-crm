@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eagle_crm/core/error/failures.dart';
-import 'package:eagle_crm/core/platform/network_info.dart';
+import 'package:eagle_crm/core/network/network_info.dart';
 import 'package:eagle_crm/features/services/domain/entities/service_item.dart';
 import 'package:eagle_crm/features/services/domain/repositories/service_repository.dart';
 import 'package:eagle_crm/features/services/data/datasources/service_remote_data_source.dart';
@@ -21,7 +21,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
         final services = await remoteDataSource.getServices(tenantId);
         return Right(services);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -35,7 +35,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
         final newService = await remoteDataSource.addService(tenantId, service);
         return Right(newService);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -49,7 +49,7 @@ class ServiceRepositoryImpl implements ServiceRepository {
         final updatedService = await remoteDataSource.updateService(tenantId, service);
         return Right(updatedService);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
@@ -63,10 +63,12 @@ class ServiceRepositoryImpl implements ServiceRepository {
         await remoteDataSource.deleteService(tenantId, serviceId);
         return const Right(null);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
     }
   }
 }
+
+

@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:eagle_crm/core/error/failures.dart';
-import '../entities/service_item.dart';
+import 'package:eagle_crm/features/services/domain/entities/service_item.dart';
 
 abstract class ServiceRepository {
   Future<Either<Failure, List<ServiceItem>>> getServices(String tenantId);

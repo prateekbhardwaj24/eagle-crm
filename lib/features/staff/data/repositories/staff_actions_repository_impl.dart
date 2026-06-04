@@ -1,9 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:eagle_crm/core/error/failures.dart';
-import 'package:eagle_crm/core/platform/network_info.dart';
+import 'package:eagle_crm/core/network/network_info.dart';
 import 'package:eagle_crm/features/staff/domain/repositories/staff_actions_repository.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: StaffActionsRepository)
 class StaffActionsRepositoryImpl implements StaffActionsRepository {
   final Dio dio;
   final NetworkInfo networkInfo;
@@ -21,10 +23,12 @@ class StaffActionsRepositoryImpl implements StaffActionsRepository {
         });
         return const Right(null);
       } catch (e) {
-        return Left(ServerFailure(e.toString()));
+        return Left(ServerFailure(message: e.toString()));
       }
     } else {
       return const Left(NetworkFailure());
     }
   }
 }
+
+

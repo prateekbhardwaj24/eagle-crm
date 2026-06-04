@@ -7,4 +7,5 @@ abstract class SyncRepository {
   Future<List<PendingOperationModel>> getPendingOperations();
   Future<void> removeOperation(int id);
   Future<Either<Failure, void>> pushOperationToServer(PendingOperationModel operation);
+  Future<void> syncPendingOperations();
 }

@@ -1,22 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-class StaffReviewSummary extends Equatable {
-  final String staffId;
-  final double averageRating;
-  final int totalReviews;
-  final List<StaffReviewComment> recentComments;
-
-  const StaffReviewSummary({
-    required this.staffId,
-    required this.averageRating,
-    required this.totalReviews,
-    required this.recentComments,
-  });
-
-  @override
-  List<Object?> get props => [staffId, averageRating, totalReviews, recentComments];
-}
-
 class StaffReviewComment extends Equatable {
   final String id;
   final String customerName;
@@ -34,4 +17,21 @@ class StaffReviewComment extends Equatable {
 
   @override
   List<Object?> get props => [id, customerName, rating, comment, date];
+}
+
+class StaffReviewSummary extends Equatable {
+  final String staffId;
+  final double averageRating;
+  final int totalReviews;
+  final List<StaffReviewComment> recentComments;
+
+  const StaffReviewSummary({
+    required this.staffId,
+    required this.averageRating,
+    required this.totalReviews,
+    required this.recentComments,
+  });
+
+  @override
+  List<Object?> get props => [staffId, averageRating, totalReviews, recentComments];
 }

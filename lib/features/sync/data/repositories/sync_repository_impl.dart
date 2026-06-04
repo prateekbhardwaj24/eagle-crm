@@ -5,7 +5,9 @@ import 'package:eagle_crm/features/sync/domain/repositories/sync_repository.dart
 import 'package:isar/isar.dart';
 import 'package:eagle_crm/core/error/failures.dart';
 import 'package:eagle_crm/features/sync/data/models/pending_operation_model.dart';
+import 'package:injectable/injectable.dart';
 
+@LazySingleton(as: SyncRepository)
 class SyncRepositoryImpl implements SyncRepository {
   final Isar isar;
   final Dio dio;
@@ -66,16 +68,29 @@ class SyncRepositoryImpl implements SyncRepository {
            break;
 
         default:
-          return Left(ServerFailure('Unknown feature: ${operation.feature}'));
+          return Left(ServerFailure(message: 'Unknown feature: ${operation.feature}'));
       }
 
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return const Right(null);
       } else {
-        return Left(ServerFailure('Server returned ${response.statusCode}'));
+        return Left(ServerFailure(message: 'Server returned ${response.statusCode}'));
       }
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ServerFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<void> syncPendingOperations() async {
+    final pending = await getPendingOperations();
+    for (var op in pending) {
+      final result = await pushOperationToServer(op);
+      result.fold(
+        (failure) {}, // Handle failure silently or log
+        (_) => removeOperation(op.id),
+      );
     }
   }
 }
+

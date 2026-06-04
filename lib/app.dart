@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:eagle_crm/core/routing/app_router.dart';
-import 'package:eagle_crm/core/di/injection_container.dart';
+import 'package:eagle_crm/core/routes/app_router.dart';
+import 'package:eagle_crm/core/config/injection.dart';
 import 'package:eagle_crm/core/theme/tenant_theme.dart';
-import 'package:eagle_crm/features/tenant/presentation/viewmodels/tenant_bloc.dart';
-import 'package:eagle_crm/features/auth/presentation/viewmodels/auth_bloc.dart';
+import 'package:eagle_crm/features/tenant/presentation/bloc/tenant_bloc.dart';
+import 'package:eagle_crm/features/auth/presentation/bloc/auth_bloc.dart';
 
 class App extends StatelessWidget {
   const App({super.key});

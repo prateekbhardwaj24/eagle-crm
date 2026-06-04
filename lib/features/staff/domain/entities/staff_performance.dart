@@ -7,6 +7,7 @@ class StaffPerformanceMetrics extends Equatable {
   final double averageRating;
   final int noShows;
   final int completions;
+  final double attendanceRate;
 
   const StaffPerformanceMetrics({
     required this.staffId,
@@ -15,8 +16,17 @@ class StaffPerformanceMetrics extends Equatable {
     required this.averageRating,
     required this.noShows,
     required this.completions,
+    required this.attendanceRate,
   });
 
   @override
-  List<Object?> get props => [staffId, totalServices, totalRevenue, averageRating, noShows, completions];
+  List<Object?> get props => [
+        staffId,
+        totalServices,
+        totalRevenue,
+        averageRating,
+        noShows,
+        completions,
+        attendanceRate,
+      ];
 }
